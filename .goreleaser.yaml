@@ -1,0 +1,51 @@
+version: 2
+project_name: reikirays-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: reikirays-pp-cli
+    main: ./cmd/reikirays-pp-cli
+    binary: reikirays-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X reikirays-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: reikirays-pp-mcp
+    main: ./cmd/reikirays-pp-mcp
+    binary: reikirays-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: reikirays-pp-cli
+    repository:
+      owner: user
+      name: homebrew-tap
+    homepage: "https://github.com/user/reikirays-pp-cli"
+    description: "WordPress REST API for reikirays.com — a Reiki spiritual wellness blog with 4100+ articles"
+    install: |
+      bin.install "reikirays-pp-cli"
+      bin.install "reikirays-pp-mcp"
